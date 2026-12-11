@@ -1,0 +1,8 @@
+# macOS / Python junk
+.DS_Store
+__pycache__/
+*.pyc
+
+# GitHub file-size limit (~100MB); keep these local only
+06_input_files_fold_primary_only/colabfold_msa.zip
+07_input_files_complex/colabfold_msa.zip
