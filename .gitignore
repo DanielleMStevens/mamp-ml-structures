@@ -2,3 +2,5 @@
 11_ipsae_plots/ipsae_scores/
 08_output_fold_primary_only/
 09_output_fold_complex/
+06_input_files_fold_primary_only/colabfold_msa/
+07_input_files_complex/colabfold_msa/
