@@ -70,24 +70,37 @@ mkdir -p 05_coreceptor_msas
 # search to build msas for co-recptor
 colabfold_search 03_out_data/serk_ectodomain_sequences.fasta ../colabfold_db 05_coreceptor_msas \
   --mmseqs /opt/homebrew/bin/mmseqs --use-env 1 --use-templates 0 --threads 14
-
 ```
 
 Next, we need to prepare the necessary input files in the specific formats required by each structural model we plan to use. This involves running scripts that convert our processed sequence and annotation data into model-specific input directories and file types to ensure compatibility for downstream structure prediction analyses.
 
 ```
-# run the build input to run throguh AF/Boltz/RF3 
+# run the build input to run throguh AF/Boltz/RF3 - primary receptor-epitope
 python 00_scripts/02_build_inputs.py --primary_only
-python 00_scripts/02_build_inputs.py --complex
-
 
 # outputs the following:
-├── 06_input_files_fold_primary_only/
-│   └── boltz/
-│   └── rf3.json
-│   └── rf3.json
+└── 06_input_files_fold_primary_only/         # receptor + peptide
+    ├── boltz/                                # {pair_id}.yaml
+    ├── rf3.json
+    ├── colabfold/                            # {pair_id}.fasta
+    ├── colabfold_msa/                        # {pair_id}.a3m
+    ├── alphafold3/                           # {pair_id}.json
+    └── manifest.tsv   
 
+# run the build input to run throguh AF/Boltz/RF3 - primary receptor-epitope-co-receptor
+python 00_scripts/02_build_inputs.py --complex
+
+# outputs the following:
+└── 07_input_files_complex/                   # receptor + peptide + SERK
+    ├── boltz/                                # {pair_id}.yaml
+    ├── rf3.json
+    ├── colabfold/                            # {pair_id}.fasta
+    ├── colabfold_msa/                        # {pair_id}.a3m
+    ├── alphafold3/                           # {pair_id}.json
+    ├── manifest.tsv                          # modes skipped because they already exist
+    └── missing_serk_msa.tsv                  # pairs skipped for missing/invalid SERK MSA
 ```
+
 ### Primary receptor-epitope combinations - boltz
 
 First, we will install and run all receptor-epitope and receptor-epitope-co-receptor members from Model_Building section though Boltz-1. We will begin by running Boltz, a diffusion-based structural modeling tool, on our prepared input files. This will allow us to generate structural predictions for all receptor-epitope and receptor-epitope-co-receptor combinations, serving as a benchmark for our model comparison.

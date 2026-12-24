@@ -4391,6 +4391,10 @@ r01098_XP_069151269_csp22	1098	XP_069151269	csp22	boltz	skipped: exists
 r01098_XP_069151269_csp22	1098	XP_069151269	csp22	rf3	skipped: exists
 r01098_XP_069151269_csp22	1098	XP_069151269	csp22	alphafold	skipped: exists
 r01098_XP_069151269_csp22	1098	XP_069151269	csp22	alphafold3	skipped: exists
+r01099_ON556652_flg22	1099	ON556652	flg22	boltz	skipped: exists
+r01099_ON556652_flg22	1099	ON556652	flg22	rf3	skipped: exists
+r01099_ON556652_flg22	1099	ON556652	flg22	alphafold	skipped: exists
+r01099_ON556652_flg22	1099	ON556652	flg22	alphafold3	skipped: exists
 r01100_CmFLS2_HapI_flg22	1100	CmFLS2_HapI	flg22	boltz	skipped: exists
 r01100_CmFLS2_HapI_flg22	1100	CmFLS2_HapI	flg22	rf3	skipped: exists
 r01100_CmFLS2_HapI_flg22	1100	CmFLS2_HapI	flg22	alphafold	skipped: exists
